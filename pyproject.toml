@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "claude-context"
+version = "0.1.0"
+description = "Sync Claude Code capabilities across machines"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "mcp[cli]>=1.0.0",
+    "pydantic>=2.0.0",
+]
+
+[project.scripts]
+claude-context-server = "claude_context.server:main"
+claude-context-setup = "claude_context.setup_machine:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
